@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Skylight</title>
+        <meta
+            name="description"
+            content="Skylight: every window on one infinite canvas, for GNOME Shell."
+        />
+        <meta property="og:title" content="Skylight" />
+        <meta
+            property="og:description"
+            content="Every window on one infinite canvas, for GNOME Shell."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://hadi7546.ir/skylight" />
+        <meta
+            property="og:image"
+            content="https://hadi7546.ir/skylight/canvas.png"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link
+            rel="icon"
+            type="image/png"
+            href="/public/images/pixelated-hadi-rmbg.png"
+        />
+        <link rel="stylesheet" href="/style.css" />
+        <link rel="stylesheet" href="/cursor.css" />
+        <style>
+            .shot {
+                display: block;
+                width: 100%;
+                height: auto;
+                border: 2px solid #ccc;
+                margin: 12px 0 4px;
+            }
+            .caption {
+                font-size: 1.1rem;
+                color: #666;
+                margin: 0 0 18px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Skylight</h1>
+            </div>
+
+            <div class="header-section">
+                <div class="name-intro">
+                    <p>
+                        <a href="https://github.com/spacefarm-digital/sunlight"
+                            >Sunlight</a
+                        >
+                        for GNOME: every window on one infinite canvas. Zoom
+                        out to see all of it. Click a window and you're in it,
+                        for real, at 1:1.
+                    </p>
+                    <p>
+                        Windows keep their real size on an endless canvas and
+                        your screen is a camera looking at it. Zooming never
+                        resizes anything, so nothing reflows. At 1:1 it is
+                        simply your GNOME desktop: real windows, fully
+                        interactive.
+                    </p>
+                    <p>
+                        <a href="/">← Back to home</a>
+                        •
+                        <a href="https://github.com/hadi7546/skylight"
+                            >Source on GitHub</a
+                        >
+                        •
+                        <a
+                            href="https://github.com/hadi7546/skylight/releases"
+                            >Download</a
+                        >
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <video
+                    class="shot"
+                    src="demo.mp4"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                ></video>
+                <p class="caption">
+                    Zooming out, lining a window up, tidying, and clicking back
+                    in.
+                </p>
+
+                <b>What it does:</b>
+                <ul>
+                    <li>
+                        Pinch to zoom out and see every window on one canvas;
+                        click one to go into it at 1:1.
+                    </li>
+                    <li>
+                        Four-finger swipe pans anywhere, over windows too.
+                    </li>
+                    <li>
+                        Alignment guides, snapping, edge resizing, Move &amp;
+                        Resize and Tidy.
+                    </li>
+                    <li>
+                        Open an app where you're looking: double-click the
+                        empty canvas.
+                    </li>
+                    <li>
+                        Hold <code>Super</code>, point at a window and let go
+                        to jump into it.
+                    </li>
+                    <li>
+                        Picture in picture: any window as a small live tile in
+                        a screen corner (<code>Ctrl</code>+<code>Alt</code>+<code>P</code>).
+                    </li>
+                    <li>
+                        Strip mode, frames, saved layouts, a minimap, and a
+                        canvas in place of GNOME's overview.
+                    </li>
+                </ul>
+
+                <img
+                    class="shot"
+                    src="canvas.png"
+                    alt="The canvas at 56%: alignment guides while dragging, the hover pill, the minimap"
+                />
+                <p class="caption">
+                    The canvas at 56%: alignment guides while dragging, the
+                    hover pill, the minimap.
+                </p>
+                <img
+                    class="shot"
+                    src="zoomed-out.png"
+                    alt="Zoomed out over every window"
+                />
+                <p class="caption">Zoomed out over every window.</p>
+                <img
+                    class="shot"
+                    src="tidy.png"
+                    alt="Windows after Tidy"
+                />
+                <p class="caption">After Tidy.</p>
+
+                <b>Install:</b>
+                <ul>
+                    <li>
+                        Download
+                        <code>skylight@hadi7546.shell-extension.zip</code> from
+                        the
+                        <a
+                            href="https://github.com/hadi7546/skylight/releases"
+                            >Releases</a
+                        >
+                        page.
+                    </li>
+                    <li>
+                        <code>gnome-extensions install --force</code> it, log
+                        out and back in, then
+                        <code>gnome-extensions enable skylight@hadi7546</code>.
+                    </li>
+                    <li>
+                        Or build it from the
+                        <a href="https://github.com/hadi7546/skylight"
+                            >source</a
+                        >
+                        with <code>make install</code>.
+                    </li>
+                </ul>
+                <p>
+                    Made for GNOME Shell 50 and 51. Behaviour follows
+                    Sunlight's design notes; the alignment, resizing, tiling
+                    and placement code are ports of its pure Swift modules.
+                </p>
+            </div>
+        </div>
+    </body>
+</html>
