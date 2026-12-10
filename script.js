@@ -55,22 +55,37 @@ async function fetchLastCommit() {
     );
     const data = await response.json();
 
+    if (data.message) {
+      throw new Error(data.message);
+    }
+
     const pushEvent = data.find((event) => event.type === "PushEvent");
 
     if (pushEvent) {
-      const commit = pushEvent.payload.commits[0];
-      const repo = pushEvent.repo.name.split("/")[1];
-      const repoUrl = `https://github.com/${pushEvent.repo.name}`;
+      const repo = pushEvent.repo.name;
+      const sha = pushEvent.payload.head;
       const date = formatDate(new Date(pushEvent.created_at));
-      const repoImageUrl = `https://opengraph.githubassets.com/1/${pushEvent.repo.name}`;
+
+      // Fetch the actual commit message
+      const commitRes = await fetch(
+        `https://api.github.com/repos/${repo}/commits/${sha}`,
+      );
+      const commitData = await commitRes.json();
+      const message = commitData.commit
+        ? commitData.commit.message.split("\n")[0]
+        : sha.slice(0, 7);
+
+      const repoName = repo.split("/")[1];
+      const repoUrl = `https://github.com/${repo}`;
+      const commitUrl = `https://github.com/${repo}/commit/${sha}`;
 
       const commitElement = document.getElementById("github-commit");
 
       commitElement.innerHTML = `
         <div class="commit-info">
           <div class="commit-details">
-            <a class="commit-message" href="${commit.url.replace("api.github.com/repos", "github.com").replace("/commits/", "/commit/")}" target="_blank" title="${commit.message.split("\n")[0]}">${commit.message.split("\n")[0]}</a>
-            <div class="commit-repo" title="in ${repo}">in <a href="${repoUrl}" target="_blank">${repo}</a></div>
+            <a class="commit-message" href="${commitUrl}" target="_blank" title="${message}">${message}</a>
+            <div class="commit-repo" title="in ${repoName}">in <a href="${repoUrl}" target="_blank">${repoName}</a></div>
             <div class="commit-date bright-date">${date}</div>
           </div>
         </div>
@@ -226,10 +241,27 @@ function setupAgeHover() {
   ageElement.addEventListener("mouseleave", stopCounter);
 }
 
+function setupFactorioTheme() {
+  const toggle = document.getElementById("factorio-toggle");
+  if (!toggle) return;
+
+  const body = document.body;
+  if (localStorage.getItem("factorio-theme") === "true") {
+    body.classList.add("factorio-theme");
+  }
+
+  toggle.addEventListener("click", (e) => {
+    e.preventDefault();
+    const active = body.classList.toggle("factorio-theme");
+    localStorage.setItem("factorio-theme", active ? "true" : "false");
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setupMusicPlayer();
   ensureCursorPersistence();
   setupAgeHover();
+  setupFactorioTheme();
 
   if (document.getElementById("lastfm-track")) {
     fetchLastTrack();

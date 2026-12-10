@@ -460,6 +460,103 @@ li {
     background-color: #f0f0f0;
 }
 
+/* Factorio toggle */
+.fact-factorio #factorio-toggle {
+    /* always visible */;
+}
+#factorio-toggle,
+#factorio-toggle:visited,
+#factorio-toggle:hover {
+    /* use browser default link color */;
+}
+
+/* ── Factorio theme ── */
+body.factorio-theme {
+    background-color: #1a1918;
+    color: #ffe6c0;
+    font-family: "Titillium Web", "VT323", "Web437 IBM EGA 8x14", ui-monospace, monospace;
+}
+body.factorio-theme .container {
+    background: #2b2926;
+    border-color: #4c4a45;
+    border-radius: 4px;
+}
+body.factorio-theme .header-container,
+body.factorio-theme .header-section,
+body.factorio-theme .content-section,
+body.factorio-theme .activity-section {
+    background: #242220;
+    border-color: #3a3833;
+    border-radius: 3px;
+}
+body.factorio-theme .name {
+    color: #ffb14a;
+}
+body.factorio-theme a {
+    color: #ffb14a;
+    text-decoration: none;
+}
+body.factorio-theme a:hover {
+    color: #ffd08a;
+}
+body.factorio-theme b,
+body.factorio-theme strong {
+    color: #ffe6c0;
+}
+body.factorio-theme #factorio-toggle,
+body.factorio-theme #factorio-toggle:visited,
+body.factorio-theme #factorio-toggle:hover {
+    color: #ffb14a;
+}
+body.factorio-theme .music-toggle {
+    background: #3b3934;
+    border-color: #4c4a45;
+}
+body.factorio-theme .music-toggle svg {
+    fill: #ffe6c0;
+}
+body.factorio-theme .music-toggle:hover {
+    background: #514e48;
+}
+body.factorio-theme .home-link,
+body.factorio-theme .post-back-button {
+    background: #3b3934;
+    border-color: #4c4a45;
+    color: #ffe6c0;
+}
+body.factorio-theme .home-link:hover,
+body.factorio-theme .post-back-button:hover {
+    background: #514e48;
+}
+body.factorio-theme .artist-name,
+body.factorio-theme .album-name,
+body.factorio-theme .test-accuracy,
+body.factorio-theme .test-mode,
+body.factorio-theme .commit-repo,
+body.factorio-theme .post-description,
+body.factorio-theme .post-meta {
+    color: #cdbfa4;
+}
+body.factorio-theme .play-date,
+body.factorio-theme .commit-date,
+body.factorio-theme .test-date,
+body.factorio-theme .blog-post-date {
+    color: #948b7c;
+}
+body.factorio-theme .bright-date {
+    color: #cdbfa4 !important;
+}
+body.factorio-theme .error {
+    color: #ff6b5b;
+}
+body.factorio-theme .persian-post blockquote {
+    border-left-color: #4c4a45;
+    color: #cdbfa4;
+}
+body.factorio-theme .image-box {
+    background-color: transparent;
+}
+
 @media (max-width: 600px) {
     .persian-post {
         font-size: 1rem;
